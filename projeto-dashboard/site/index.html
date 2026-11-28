@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Painel estático para explorar as vendas da papelaria por período, categoria e cidade.">
+    <meta name="theme-color" content="#f4f3ed">
+    <title>Visão de vendas | Papelaria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Papelaria, página inicial">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M8 5.5h12.8L25 9.7v16.8H8V5.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M20.5 5.8v4.7h4.1M12 15h9M12 19h9M12 23h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-copy"><strong>papelaria</strong><small>PAINEL DE VENDAS</small></span>
+        </a>
+        <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span>Período da base</span><span class="meta-divider">·</span><span id="date-range">Carregando período…</span></div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> DESEMPENHO COMERCIAL <span class="eyebrow-line"></span></p>
+            <h1 id="page-title">Um olhar claro<br>sobre as <em>vendas.</em></h1>
+            <p class="intro-copy">Acompanhe o valor vendido e descubra o que movimenta cada categoria e cidade.</p>
+          </div>
+          <div class="intro-stamp" aria-hidden="true"><span>BASE</span><strong>JAN—MAR</strong><span>2026</span></div>
+        </section>
+
+        <section class="filter-panel" aria-labelledby="filters-title">
+          <div class="filter-heading"><div><p class="section-kicker">EXPLORE A BASE</p><h2 id="filters-title">Ajuste sua visão</h2></div><button id="clear-filters" class="clear-button" type="button">Limpar filtros <span aria-hidden="true">↺</span></button></div>
+          <div class="filters">
+            <label class="filter-control" for="category-filter"><span>Categoria</span><select id="category-filter"><option value="">Todas as categorias</option></select></label>
+            <label class="filter-control" for="city-filter"><span>Cidade</span><select id="city-filter"><option value="">Todas as cidades</option></select></label>
+            <div class="filter-note"><span class="filter-icon" aria-hidden="true">⌕</span><span>Os indicadores, gráficos e registros acompanham os filtros.</span></div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Indicadores de vendas">
+          <article class="kpi-card kpi-primary"><div class="kpi-top"><span>VALOR VENDIDO</span><span class="kpi-icon" aria-hidden="true">R$</span></div><strong id="revenue-kpi" class="kpi-value">—</strong><p>Soma de quantidade × preço unitário</p></article>
+          <article class="kpi-card"><div class="kpi-top"><span>VENDAS</span><span class="kpi-icon icon-sale" aria-hidden="true">↗</span></div><strong id="sales-kpi" class="kpi-value">—</strong><p>IDs distintos de venda na base limpa</p></article>
+          <article class="kpi-card"><div class="kpi-top"><span>TICKET MÉDIO</span><span class="kpi-icon icon-ticket" aria-hidden="true">◌</span></div><strong id="ticket-kpi" class="kpi-value">—</strong><p>Valor vendido dividido pelas vendas</p></article>
+        </section>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span><h2>Nenhuma venda nesta seleção</h2><p>Experimente escolher outra categoria ou cidade.</p><button class="button-dark" id="empty-clear" type="button">Limpar filtros</button>
+        </div>
+
+        <div id="dashboard-content">
+          <section class="charts-grid" aria-label="Gráficos de valor vendido">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><p class="section-kicker">COMPARAÇÃO</p><h2>Valor por categoria</h2></div><span class="panel-index">01</span></div>
+              <p class="panel-subtitle">Onde está concentrado o valor vendido</p>
+              <div id="category-chart" class="bar-chart" role="list" aria-label="Valor vendido por categoria"></div>
+            </article>
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><p class="section-kicker">COMPARAÇÃO</p><h2>Valor por cidade</h2></div><span class="panel-index">02</span></div>
+              <p class="panel-subtitle">Distribuição geográfica das vendas</p>
+              <div id="city-chart" class="bar-chart" role="list" aria-label="Valor vendido por cidade"></div>
+            </article>
+          </section>
+
+          <section class="panel table-panel" aria-labelledby="table-title">
+            <div class="table-heading"><div><p class="section-kicker">DETALHAMENTO</p><h2 id="table-title">Registros de venda</h2><p class="panel-subtitle">Cada linha representa uma venda identificada na base limpa.</p></div><span id="row-count" class="row-count">— registros</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">DATA</th><th scope="col">ID DA VENDA</th><th scope="col">CIDADE</th><th scope="col">CATEGORIA</th><th scope="col">PRODUTO</th><th scope="col" class="numeric">UNIDADES</th><th scope="col" class="numeric">VALOR</th></tr></thead>
+                <tbody id="sales-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <div id="load-error" class="load-error" role="alert" hidden><strong>Não foi possível carregar os dados.</strong><span>Gere `site/data.json` com `python preparar_dados.py` e abra o projeto por um servidor HTTP local.</span></div>
+      </main>
+
+      <footer class="footer"><span>ANÁLISE DE VENDAS · PAPELARIA</span><span>Fonte: papelaria_limpa.csv <span class="footer-separator">/</span> Valores em reais</span></footer>
+    </div>
+  </body>
+</html>
