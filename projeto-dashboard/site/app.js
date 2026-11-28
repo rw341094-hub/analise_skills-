@@ -7,6 +7,7 @@ const dateFormatter = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: 
 const elements = {
   category: document.querySelector("#category-filter"),
   city: document.querySelector("#city-filter"),
+  themeToggle: document.querySelector("#theme-toggle"),
   clear: document.querySelector("#clear-filters"),
   emptyClear: document.querySelector("#empty-clear"),
   revenue: document.querySelector("#revenue-kpi"),
@@ -26,6 +27,38 @@ const elements = {
 let allSales = [];
 let dateStart = "";
 let dateEnd = "";
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  const actionLabel = isDark ? "Ativar modo claro" : "Ativar modo escuro";
+  elements.themeToggle.setAttribute("aria-pressed", String(isDark));
+  elements.themeToggle.setAttribute("aria-label", "Alternar modo claro e escuro");
+  elements.themeToggle.title = actionLabel;
+  elements.themeToggle.querySelector(".theme-toggle-label").textContent = isDark ? "Modo claro" : "Modo escuro";
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#121a18" : "#f4f3ed";
+}
+
+function initializeTheme() {
+  let savedTheme = "light";
+  try {
+    const storedTheme = localStorage.getItem("papelaria-theme");
+    if (storedTheme === "light" || storedTheme === "dark") savedTheme = storedTheme;
+  } catch (error) {
+    // Mantém o tema claro se o navegador bloquear o armazenamento local.
+  }
+
+  setTheme(savedTheme);
+  elements.themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem("papelaria-theme", nextTheme);
+    } catch (error) {
+      // A alternância continua funcionando mesmo sem persistência.
+    }
+  });
+}
 
 function formatDate(isoDate) {
   return dateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
@@ -172,4 +205,5 @@ async function start() {
   }
 }
 
+initializeTheme();
 start();

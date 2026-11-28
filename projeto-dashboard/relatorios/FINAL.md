@@ -8,7 +8,7 @@ Entrega local derivada do commit-base `9cdc3ca`, com as correções registradas 
 
 - `preparar_dados.py` lê `../papelaria_limpa.csv` e gera `site/data.json`, sem alterar a base de origem.
 - `site/` contém o HTML, CSS, JavaScript e JSON necessários para hospedagem estática.
-- O painel apresenta valor vendido, quantidade de vendas distintas e ticket médio; gráficos por categoria e cidade; tabela de vendas; filtros de categoria e cidade; ação para limpar filtros e estado sem resultados.
+- O painel apresenta valor vendido, quantidade de vendas distintas e ticket médio; gráficos por categoria e cidade; tabela de vendas; filtros de categoria e cidade; ação para limpar filtros; estado sem resultados; e botão compacto de tema claro/escuro com preferência salva no navegador.
 - `README.md` documenta a preparação dos dados e a abertura local por HTTP.
 
 ## Conferência dos dados

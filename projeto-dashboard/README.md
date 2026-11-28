@@ -1,6 +1,6 @@
 # Dashboard de vendas da papelaria
 
-O projeto lê `../papelaria_limpa.csv` sem alterá-lo e gera os dados JSON usados pelo site.
+O projeto lê `../papelaria_limpa.csv` sem alterá-lo e gera os dados JSON usados pelo site. O painel tem um botão compacto para alternar entre os temas claro e escuro e lembra a escolha neste navegador.
 
 ## Preparar e abrir
 
