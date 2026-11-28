@@ -137,6 +137,17 @@ h1 em { color: var(--orange); font-style: normal; }
 .bar-row:nth-child(2) .bar-fill { background: var(--chart-orange); }
 .bar-row:nth-child(3) .bar-fill { background: var(--chart-yellow); }
 .bar-value { min-width: 83px; color: var(--ink); font-size: 11px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.ranking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 15px; }
+.ranking-panel { min-width: 0; }
+.ranking-list { display: grid; gap: 7px; margin: 17px 0 0; padding: 0; list-style: none; }
+.ranking-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--row-hover); }
+.ranking-name { min-width: 0; color: var(--body-muted); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.ranking-details { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 8px; }
+.ranking-units { color: var(--ink); font-size: 11px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ranking-badge { padding: 4px 7px; border-radius: 999px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.ranking-badge.is-highest { background: var(--tag-bg); color: var(--tag-text); }
+.ranking-badge.is-lowest { background: var(--warning-bg); color: var(--warning-text); }
+.ranking-badge.is-tied, .ranking-badge.is-unique { background: var(--soft-bg); color: var(--muted); }
 .table-panel { margin-top: 15px; padding-bottom: 8px; }
 .table-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .table-heading .panel-subtitle { margin: 6px 0 0; }
@@ -179,6 +190,7 @@ td.numeric:last-child { color: var(--ink); font-weight: 700; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filter-note { grid-column: 1 / -1; justify-self: start; padding: 1px 0 0; }
   .charts-grid { grid-template-columns: 1fr; }
+  .ranking-grid { grid-template-columns: 1fr; }
   .chart-panel { min-height: 245px; }
   .bar-chart { gap: 15px; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

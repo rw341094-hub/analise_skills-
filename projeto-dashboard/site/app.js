@@ -15,6 +15,8 @@ const elements = {
   ticket: document.querySelector("#ticket-kpi"),
   categoryChart: document.querySelector("#category-chart"),
   cityChart: document.querySelector("#city-chart"),
+  productRanking: document.querySelector("#product-ranking"),
+  cityRanking: document.querySelector("#city-ranking"),
   table: document.querySelector("#sales-table"),
   count: document.querySelector("#row-count"),
   dateRange: document.querySelector("#date-range"),
@@ -87,6 +89,12 @@ function groupSum(sales, field) {
   return [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
 }
 
+function groupQuantity(sales, field) {
+  const totals = new Map();
+  sales.forEach((sale) => totals.set(fieldValue(sale, field), (totals.get(fieldValue(sale, field)) || 0) + Number(sale.quantidade)));
+  return [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+}
+
 function fieldValue(sale, field) {
   return sale[field];
 }
@@ -115,6 +123,56 @@ function renderChart(container, entries, label) {
     row.append(nameLabel, track, amount);
     container.append(row);
   });
+}
+
+function renderRanking(container, entries) {
+  const highest = entries.length ? entries[0][1] : 0;
+  const lowest = entries.length ? entries[entries.length - 1][1] : 0;
+  const fragment = document.createDocumentFragment();
+
+  entries.forEach(([name, units]) => {
+    const item = document.createElement("li");
+    item.className = "ranking-item";
+
+    const nameLabel = document.createElement("span");
+    nameLabel.className = "ranking-name";
+    nameLabel.textContent = name;
+
+    const details = document.createElement("span");
+    details.className = "ranking-details";
+    const quantity = document.createElement("span");
+    quantity.className = "ranking-units";
+    quantity.textContent = `${integer.format(units)} ${units === 1 ? "unidade" : "unidades"}`;
+    details.append(quantity);
+
+    let badgeText = "";
+    let badgeClass = "";
+    if (entries.length === 1) {
+      badgeText = "Único resultado";
+      badgeClass = "is-unique";
+    } else if (highest === lowest && units === highest) {
+      badgeText = "Empate";
+      badgeClass = "is-tied";
+    } else if (units === highest) {
+      badgeText = "Mais vendido";
+      badgeClass = "is-highest";
+    } else if (units === lowest) {
+      badgeText = "Menos vendido";
+      badgeClass = "is-lowest";
+    }
+
+    if (badgeText) {
+      const badge = document.createElement("span");
+      badge.className = `ranking-badge ${badgeClass}`;
+      badge.textContent = badgeText;
+      details.append(badge);
+    }
+
+    item.append(nameLabel, details);
+    fragment.append(item);
+  });
+
+  container.replaceChildren(fragment);
 }
 
 function renderTable(sales) {
@@ -166,10 +224,14 @@ function updateDashboard() {
   if (!isEmpty) {
     renderChart(elements.categoryChart, groupSum(sales, "categoria"), "Valor vendido");
     renderChart(elements.cityChart, groupSum(sales, "cidade"), "Valor vendido");
+    renderRanking(elements.productRanking, groupQuantity(sales, "produto"));
+    renderRanking(elements.cityRanking, groupQuantity(sales, "cidade"));
     renderTable([...sales].sort((a, b) => b.data.localeCompare(a.data) || b.id_venda.localeCompare(a.id_venda)));
   } else {
     elements.categoryChart.replaceChildren();
     elements.cityChart.replaceChildren();
+    elements.productRanking.replaceChildren();
+    elements.cityRanking.replaceChildren();
     elements.table.replaceChildren();
   }
   elements.announcement.textContent = `${integer.format(uniqueSales)} vendas, total de ${currency.format(total)}.`;
